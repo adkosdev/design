@@ -72,7 +72,7 @@ pub fn parse(source: &str) -> Result<Tokens, String> {
             _ => tokens.groups.push(parse_group(key, as_table(value, key)?)?),
         }
     }
-    check_contrast_names(&tokens)?;
+    check_unique_css_names(&tokens)?;
     Ok(tokens)
 }
 
@@ -116,7 +116,7 @@ fn parse_token(path: &str, name: &str, value: &Value) -> Result<Token, String> {
         [("px", v)] => TokenValue::Px(parse_u16(path, v)?),
         [("ms", v)] => TokenValue::Ms(parse_u16(path, v)?),
         [("value", Value::String(text))] => TokenValue::Text(clean_text(path, text)?),
-        [("value", Value::Float(number))] => TokenValue::Float(*number),
+        [("value", Value::Float(number))] if number.is_finite() => TokenValue::Float(*number),
         [("value", v)] => TokenValue::Int(parse_u16(path, v)?),
         _ => {
             return Err(format!(
@@ -149,24 +149,27 @@ fn parse_contrast(value: &Value) -> Result<Vec<ContrastRule>, String> {
             Ok(ContrastRule {
                 fg: string_field("contrast", fields, "fg")?,
                 on: on.ok_or("contrast: `on` must be a list of colour names")?,
-                min: fields
-                    .get("min")
-                    .and_then(Value::as_float)
-                    .ok_or("contrast: `min` must be a number such as 4.5")?,
+                min: parse_min(fields.get("min"))?,
             })
         })
         .collect()
 }
 
-fn check_contrast_names(tokens: &Tokens) -> Result<(), String> {
-    for rule in &tokens.contrast {
-        for name in std::iter::once(&rule.fg).chain(&rule.on) {
-            if !tokens.colors.iter().any(|color| &color.name == name) {
-                return Err(format!("contrast: no colour is called `{name}`"));
-            }
-        }
+/// Colours become `--acp-<name>` and other tokens `--acp-<group>-<name>`, so
+/// a colour such as `space-step-1` would clash with `space.step-1`.
+fn check_unique_css_names(tokens: &Tokens) -> Result<(), String> {
+    let colors = tokens.colors.iter().map(|color| color.name.clone());
+    let others = tokens.groups.iter().flat_map(|group| {
+        group
+            .tokens
+            .iter()
+            .map(move |token| format!("{}-{}", group.name, token.name))
+    });
+    let mut seen = std::collections::HashSet::new();
+    match colors.chain(others).find(|name| !seen.insert(name.clone())) {
+        Some(name) => Err(format!("`{name}`: two tokens share this CSS name")),
+        None => Ok(()),
     }
-    Ok(())
 }
 
 /// The fields of one token, after checking that every key is allowed.
@@ -231,6 +234,17 @@ fn parse_u16(path: &str, value: &Value) -> Result<u16, String> {
         .as_integer()
         .and_then(|number| u16::try_from(number).ok())
         .ok_or_else(|| format!("{path}: must be a whole number from 0 to 65535"))
+}
+
+/// A contrast ratio runs from 1 (no contrast) to 21 (black on white).
+fn parse_min(value: Option<&Value>) -> Result<f64, String> {
+    let min = match value {
+        Some(Value::Float(number)) => Some(*number),
+        Some(Value::Integer(number)) => i32::try_from(*number).ok().map(f64::from),
+        _ => None,
+    };
+    min.filter(|min| (1.0..=21.0).contains(min))
+        .ok_or_else(|| "contrast: `min` must be a number from 1 to 21, such as 4.5".to_owned())
 }
 
 fn parse_rgb(path: &str, value: Option<&Value>) -> Result<Rgb, String> {
@@ -313,7 +327,9 @@ mod tests {
             "[color]\nBg = { light = \"#ffffff\", dark = \"#000000\", use = \"U.\" }",
             "[g]\nt = { px = 1, use = \"U.\", extra = 1 }",
             "[g]\n2t = { px = 1, use = \"U.\" }",
-            "[[contrast]]\nfg = \"text\"\non = [\"bg\"]\nmin = 4.5",
+            "[[contrast]]\nfg = \"text\"\non = [\"bg\"]\nmin = 22",
+            "[g]\nt = { value = nan, use = \"U.\" }",
+            "[color]\ng-t = { light = \"#ffffff\", dark = \"#000000\", use = \"U.\" }\n[g]\nt = { px = 1, use = \"U.\" }",
         ];
         for source in bad {
             assert!(parse(source).is_err(), "accepted: {source}");

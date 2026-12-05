@@ -2,14 +2,16 @@
 
 use crate::tokens::{Color, Rgb, Tokens};
 
-/// Fails with every pair, in either theme, that is below its minimum.
+/// Fails on a rule that names an unknown colour, or with every pair, in
+/// either theme, that is below its minimum.
 pub fn check(tokens: &Tokens) -> Result<(), String> {
     let mut failures = Vec::new();
     for rule in &tokens.contrast {
+        let fg = find(tokens, &rule.fg)?;
         for on in &rule.on {
-            let (fg, bg) = (find(tokens, &rule.fg), find(tokens, on));
-            for (theme, fg, bg) in [("light", fg.light, bg.light), ("dark", fg.dark, bg.dark)] {
-                let found = ratio(fg, bg);
+            let bg = find(tokens, on)?;
+            for (theme, fore, back) in [("light", fg.light, bg.light), ("dark", fg.dark, bg.dark)] {
+                let found = ratio(fore, back);
                 if found < rule.min {
                     failures.push(format!(
                         "{theme}: `{}` on `{on}` has contrast {found:.2}, needs {}",
@@ -26,13 +28,12 @@ pub fn check(tokens: &Tokens) -> Result<(), String> {
     }
 }
 
-/// `tokens::parse` has already checked that every name in a rule exists.
-fn find<'a>(tokens: &'a Tokens, name: &str) -> &'a Color {
+fn find<'a>(tokens: &'a Tokens, name: &str) -> Result<&'a Color, String> {
     tokens
         .colors
         .iter()
         .find(|color| color.name == name)
-        .unwrap_or_else(|| unreachable!("unknown colour `{name}`"))
+        .ok_or_else(|| format!("contrast: no colour is called `{name}`"))
 }
 
 /// The contrast ratio of two colours, from 1 (the same) to 21 (black on white).
@@ -75,8 +76,7 @@ mod tests {
     }
 
     #[test]
-    fn matches_a_published_value() {
-        // #767676 on white is the classic 4.54:1 grey.
+    fn rates_767676_on_white_at_4_54() {
         let grey = Rgb {
             r: 0x76,
             g: 0x76,
@@ -102,5 +102,11 @@ mod tests {
         let error = check(&tokens).unwrap_err();
         assert!(error.starts_with("light: `fg` on `bg`"), "{error}");
         assert!(!error.contains("dark"), "{error}");
+    }
+
+    #[test]
+    fn rejects_an_unknown_colour() {
+        let tokens = parse("[[contrast]]\nfg = \"text\"\non = [\"bg\"]\nmin = 4.5").unwrap();
+        assert!(check(&tokens).is_err());
     }
 }

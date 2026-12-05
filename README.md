@@ -84,12 +84,15 @@ Pull requests are small, have one goal and are merged with squash once
 - The font files are not shipped: each interface embeds IBM Plex Mono
   itself. The crate should offer the regular and medium faces, with their
   SIL Open Font License, so that every app uses the same files.
-- `line-strong` reaches only about 1.7:1 on `surface` in light and dark,
-  below the 3:1 that WCAG asks of control borders. The colours come from
+- `line-strong` reaches only about 1.9:1 (light) and 1.75:1 (dark) on
+  `surface`, below the 3:1 that WCAG asks of control borders. The colours come from
   adkos.dev, so raising them changes the website too.
 - `accent` on `surface-sunk` in light is 4.36:1, so the terminal prompt `>`
   is just under the 4.5:1 of text. It is a single mark next to the text it
   introduces; it goes with the previous item.
+- A token named after a Rust keyword (such as `type`) is not refused by
+  `cargo xtask gen`; the generated crate then fails to compile, which CI
+  catches. Raw identifiers would fix it, but no token needs one yet.
 - `ci-fast` is not a required check: branch protection needs a public
   repository or a paid plan, so merging waits for a green run by hand. It
   goes away when the repository is made public.

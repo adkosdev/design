@@ -1,5 +1,3 @@
-# cargo deny policy, checked in CI.
-
 [graph]
 all-features = true
 

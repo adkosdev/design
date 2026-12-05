@@ -7,7 +7,7 @@ description = "Generates and checks the Rust and CSS forms of the design tokens"
 publish = false
 
 [dependencies]
-toml = { version = "1.2", default-features = false, features = ["parse", "std", "serde"] }
+toml = { version = "1.2", default-features = false, features = ["parse", "std", "serde", "preserve_order"] }
 
 [lints]
 workspace = true

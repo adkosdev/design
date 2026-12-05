@@ -50,7 +50,7 @@ fn generate() -> Result<(), String> {
 fn check() -> Result<(), String> {
     let tokens = load()?;
     for (path, write) in OUTPUTS {
-        let current = fs::read_to_string(root().join(path)).unwrap_or_default();
+        let current = fs::read_to_string(root().join(path)).map_err(|e| format!("{path}: {e}"))?;
         if current != write(&tokens) {
             return Err(format!("{path} is out of date: run `cargo xtask gen`"));
         }
