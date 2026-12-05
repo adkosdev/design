@@ -1,0 +1,100 @@
+# The adkos design tokens: the single source of truth for colour, type,
+# space, size and motion in every official adkos interface.
+#
+# `cargo xtask gen` turns this file into the Rust crate (src/generated.rs)
+# and the web stylesheet (css/tokens.css). Change a token here, run it, and
+# commit the three files together. docs/guide.md says how to use them.
+#
+# Every token has a name (lower case, words joined by `-`) and a `use`.
+# Colours have a `light` and a `dark` value; every other token has one value,
+# in `px` (pixels), `ms` (milliseconds) or a plain `value`.
+
+[color]
+bg = { light = "#f3f5f7", dark = "#10151d", use = "Window and page background." }
+surface = { light = "#ffffff", dark = "#171e28", use = "Controls and raised panels." }
+surface-sunk = { light = "#e8ecf0", dark = "#0b0f15", use = "Text fields, code and the terminal." }
+line = { light = "#d5dbe2", dark = "#263040", use = "Separators between sections." }
+line-strong = { light = "#b4bdc8", dark = "#3a4658", use = "Control borders." }
+text = { light = "#1a2233", dark = "#e6ebf0", use = "Body text." }
+text-muted = { light = "#5b6677", dark = "#93a0b2", use = "Secondary text and hints." }
+text-faint = { light = "#8a94a3", dark = "#5e6a7c", use = "Disabled text." }
+accent = { light = "#1f7a6b", dark = "#4db6a2", use = "Section labels, the primary action, focus, the cursor and success." }
+accent-hover = { light = "#186457", dark = "#6cc8b6", use = "The accent under the pointer." }
+accent-soft = { light = "#e8f3f0", dark = "#16322e", use = "Selection and pressed controls." }
+on-accent = { light = "#ffffff", dark = "#08201c", use = "Text on an accent fill." }
+warn = { light = "#945d0b", dark = "#e0a548", use = "Warnings and simulation." }
+danger = { light = "#b23a33", dark = "#ee7a70", use = "Errors and destructive actions." }
+
+[font]
+family = { value = "IBM Plex Mono", use = "The only typeface: headings, body, controls and code." }
+weight-regular = { value = 400, use = "Body text." }
+weight-medium = { value = 500, use = "Headings, labels and buttons." }
+line-height-body = { value = 1.55, use = "Line height of body text." }
+line-height-heading = { value = 1.2, use = "Line height of headings." }
+
+[text-size]
+xs = { px = 13, use = "Section labels and hints." }
+sm = { px = 14, use = "Body text and controls in apps." }
+base = { px = 16, use = "Body text on the web." }
+md = { px = 19, use = "Section headings." }
+lg = { px = 23, use = "Sub-page titles." }
+xl = { px = 28, use = "Screen titles." }
+display-sm = { px = 40, use = "Large titles, web only." }
+display-md = { px = 56, use = "Larger titles, web only." }
+display-lg = { px = 80, use = "The largest title, web only." }
+
+[space]
+step-1 = { px = 4, use = "Inside a control, between a mark and its label." }
+step-2 = { px = 8, use = "Between related items." }
+step-3 = { px = 12, use = "Between rows of a list." }
+step-4 = { px = 16, use = "Between groups; page margin on a phone." }
+step-5 = { px = 24, use = "Between a heading and its content." }
+step-6 = { px = 32, use = "Between sections; window margin on a desktop." }
+step-7 = { px = 48, use = "Between large blocks." }
+step-8 = { px = 64, use = "Between page parts on the web." }
+step-9 = { px = 96, use = "Around the hero of a web page." }
+
+[size]
+control-sm = { px = 32, use = "Height of a small control." }
+control-md = { px = 40, use = "Height of a control." }
+control-lg = { px = 48, use = "Height of a large control." }
+border = { px = 1, use = "Width of every border and separator." }
+focus-ring = { px = 2, use = "Width of the accent ring around the focused control." }
+
+[motion]
+fast = { ms = 120, use = "Hover and press feedback." }
+slow = { ms = 320, use = "Panels that open or close. No motion is longer." }
+
+# Pairs that must stay readable in both themes: the WCAG 2.2 contrast ratio
+# of `fg` on each colour in `on` is at least `min`. `cargo xtask` refuses
+# tokens that break one. Disabled text (`text-faint`) is exempt, as in WCAG.
+
+[[contrast]]
+fg = "text"
+on = ["bg", "surface", "surface-sunk", "accent-soft"]
+min = 4.5
+
+[[contrast]]
+fg = "text-muted"
+on = ["bg", "surface", "surface-sunk"]
+min = 4.5
+
+[[contrast]]
+fg = "accent"
+on = ["bg", "surface", "accent-soft"]
+min = 4.5
+
+[[contrast]]
+fg = "on-accent"
+on = ["accent", "accent-hover"]
+min = 4.5
+
+[[contrast]]
+fg = "warn"
+on = ["bg", "surface"]
+min = 4.5
+
+[[contrast]]
+fg = "danger"
+on = ["bg", "surface"]
+min = 4.5
