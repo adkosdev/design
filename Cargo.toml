@@ -1,0 +1,30 @@
+[workspace]
+members = ["xtask"]
+
+[workspace.lints.rust]
+missing_debug_implementations = "deny"
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+pedantic = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+indexing_slicing = "deny"
+arithmetic_side_effects = "deny"
+
+[package]
+name = "adkos-design"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "The adkos design tokens: colours, type, space, sizes and motion"
+repository = "https://github.com/adkosdev/design"
+publish = false
+
+[dependencies]
+
+[lints]
+workspace = true

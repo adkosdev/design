@@ -1,0 +1,13 @@
+[package]
+name = "xtask"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Generates and checks the Rust and CSS forms of the design tokens"
+publish = false
+
+[dependencies]
+toml = { version = "1.2", default-features = false, features = ["parse", "std", "serde", "preserve_order"] }
+
+[lints]
+workspace = true

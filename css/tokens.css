@@ -1,0 +1,139 @@
+/* Generated from tokens.toml by `cargo xtask gen`. Do not edit. */
+
+/* Colours follow the system theme. To force one, set `color-scheme: light`
+   or `color-scheme: dark` on the root element. */
+:root {
+  color-scheme: light dark;
+
+  /* Window and page background. */
+  --acp-bg: light-dark(#f3f5f7, #10151d);
+
+  /* Controls and raised panels. */
+  --acp-surface: light-dark(#ffffff, #171e28);
+
+  /* Text fields, code and the terminal. */
+  --acp-surface-sunk: light-dark(#e8ecf0, #0b0f15);
+
+  /* Separators between sections. */
+  --acp-line: light-dark(#d5dbe2, #263040);
+
+  /* Control borders. */
+  --acp-line-strong: light-dark(#b4bdc8, #3a4658);
+
+  /* Body text. */
+  --acp-text: light-dark(#1a2233, #e6ebf0);
+
+  /* Secondary text and hints. */
+  --acp-text-muted: light-dark(#5b6677, #93a0b2);
+
+  /* Disabled text. */
+  --acp-text-faint: light-dark(#8a94a3, #5e6a7c);
+
+  /* Section labels, the primary action, focus, the cursor and success. */
+  --acp-accent: light-dark(#1f7a6b, #4db6a2);
+
+  /* The accent under the pointer. */
+  --acp-accent-hover: light-dark(#186457, #6cc8b6);
+
+  /* Selection and pressed controls. */
+  --acp-accent-soft: light-dark(#e8f3f0, #16322e);
+
+  /* Text on an accent fill. */
+  --acp-on-accent: light-dark(#ffffff, #08201c);
+
+  /* Warnings and simulation. */
+  --acp-warn: light-dark(#945d0b, #e0a548);
+
+  /* Errors and destructive actions. */
+  --acp-danger: light-dark(#b23a33, #ee7a70);
+
+  /* The only typeface: headings, body, controls and code. */
+  --acp-font-family: "IBM Plex Mono";
+
+  /* Body text. */
+  --acp-font-weight-regular: 400;
+
+  /* Headings, labels and buttons. */
+  --acp-font-weight-medium: 500;
+
+  /* Line height of body text. */
+  --acp-font-line-height-body: 1.55;
+
+  /* Line height of headings. */
+  --acp-font-line-height-heading: 1.2;
+
+  /* Section labels and hints. */
+  --acp-text-size-xs: 13px;
+
+  /* Body text and controls in apps. */
+  --acp-text-size-sm: 14px;
+
+  /* Body text on the web. */
+  --acp-text-size-base: 16px;
+
+  /* Section headings. */
+  --acp-text-size-md: 19px;
+
+  /* Sub-page titles. */
+  --acp-text-size-lg: 23px;
+
+  /* Screen titles. */
+  --acp-text-size-xl: 28px;
+
+  /* Large titles, web only. */
+  --acp-text-size-display-sm: 40px;
+
+  /* Larger titles, web only. */
+  --acp-text-size-display-md: 56px;
+
+  /* The largest title, web only. */
+  --acp-text-size-display-lg: 80px;
+
+  /* Inside a control, between a mark and its label. */
+  --acp-space-step-1: 4px;
+
+  /* Between related items. */
+  --acp-space-step-2: 8px;
+
+  /* Between rows of a list. */
+  --acp-space-step-3: 12px;
+
+  /* Between groups; page margin on a phone. */
+  --acp-space-step-4: 16px;
+
+  /* Between a heading and its content. */
+  --acp-space-step-5: 24px;
+
+  /* Between sections; window margin on a desktop. */
+  --acp-space-step-6: 32px;
+
+  /* Between large blocks. */
+  --acp-space-step-7: 48px;
+
+  /* Between page parts on the web. */
+  --acp-space-step-8: 64px;
+
+  /* Around the hero of a web page. */
+  --acp-space-step-9: 96px;
+
+  /* Height of a small control. */
+  --acp-size-control-sm: 32px;
+
+  /* Height of a control. */
+  --acp-size-control-md: 40px;
+
+  /* Height of a large control. */
+  --acp-size-control-lg: 48px;
+
+  /* Width of every border and separator. */
+  --acp-size-border: 1px;
+
+  /* Width of the accent ring around the focused control. */
+  --acp-size-focus-ring: 2px;
+
+  /* Hover and press feedback. */
+  --acp-motion-fast: 120ms;
+
+  /* Panels that open or close. No motion is longer. */
+  --acp-motion-slow: 320ms;
+}
