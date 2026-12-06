@@ -50,8 +50,9 @@ tokens; their values live only in [`tokens.toml`](../tokens.toml).
   the pointer, `accent-hover`. One per screen, for the action the screen
   exists for.
 - **Secondary button:** `surface` fill, `line-strong` border, `text`.
-- **Destructive button:** `surface` fill, `danger` border and text. It acts
-  only after the person typed or confirmed what will be destroyed.
+- **Destructive button:** `surface` fill, `danger` border and text, and a
+  `danger-soft` fill under the pointer or pressed. It acts only after the
+  person confirmed what will be destroyed.
 - **Text field:** `surface-sunk` fill, `line-strong` border, a cursor in
   `accent`.
 - **Selection and pressed controls:** `accent-soft`.
