@@ -52,7 +52,7 @@ tokens; their values live only in [`tokens.toml`](../tokens.toml).
 - **Secondary button:** `surface` fill, `line-strong` border, `text`.
 - **Destructive button:** `surface` fill, `danger` border and text, and a
   `danger-soft` fill under the pointer or pressed. It acts only after the
-  person confirmed what will be destroyed.
+  person typed or confirmed what will be destroyed.
 - **Text field:** `surface-sunk` fill, `line-strong` border, a cursor in
   `accent`.
 - **Selection and pressed controls:** `accent-soft`.
