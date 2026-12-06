@@ -47,6 +47,9 @@
   /* Errors and destructive actions. */
   --acp-danger: light-dark(#b23a33, #ee7a70);
 
+  /* A destructive control under the pointer or pressed. */
+  --acp-danger-soft: light-dark(#f6dfdc, #3a1b19);
+
   /* The only typeface: headings, body, controls and code. */
   --acp-font-family: "IBM Plex Mono";
 

@@ -24,6 +24,7 @@ accent-soft = { light = "#e8f3f0", dark = "#16322e", use = "Selection and presse
 on-accent = { light = "#ffffff", dark = "#08201c", use = "Text on an accent fill." }
 warn = { light = "#945d0b", dark = "#e0a548", use = "Warnings and simulation." }
 danger = { light = "#b23a33", dark = "#ee7a70", use = "Errors and destructive actions." }
+danger-soft = { light = "#f6dfdc", dark = "#3a1b19", use = "A destructive control under the pointer or pressed." }
 
 [font]
 family = { value = "IBM Plex Mono", use = "The only typeface: headings, body, controls and code." }
@@ -96,5 +97,5 @@ min = 4.5
 
 [[contrast]]
 fg = "danger"
-on = ["bg", "surface"]
+on = ["bg", "surface", "danger-soft"]
 min = 4.5

@@ -33,6 +33,8 @@ pub struct Palette {
     pub warn: Rgb,
     /// Errors and destructive actions.
     pub danger: Rgb,
+    /// A destructive control under the pointer or pressed.
+    pub danger_soft: Rgb,
 }
 
 /// The light theme.
@@ -51,6 +53,7 @@ pub const LIGHT: Palette = Palette {
     on_accent: Rgb::new(0xff, 0xff, 0xff),
     warn: Rgb::new(0x94, 0x5d, 0x0b),
     danger: Rgb::new(0xb2, 0x3a, 0x33),
+    danger_soft: Rgb::new(0xf6, 0xdf, 0xdc),
 };
 
 /// The dark theme.
@@ -69,6 +72,7 @@ pub const DARK: Palette = Palette {
     on_accent: Rgb::new(0x08, 0x20, 0x1c),
     warn: Rgb::new(0xe0, 0xa5, 0x48),
     danger: Rgb::new(0xee, 0x7a, 0x70),
+    danger_soft: Rgb::new(0x3a, 0x1b, 0x19),
 };
 
 /// The `font` tokens.
