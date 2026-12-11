@@ -99,5 +99,7 @@ Pull requests are small, have one goal and are merged with squash once
 
 ## License
 
-MIT, as adkos. See [LICENSE](LICENSE). IBM Plex Mono, named here, is under
-the SIL Open Font License 1.1 and is not included.
+MIT or Apache-2.0, at your option ([LICENSE-MIT](LICENSE-MIT),
+[LICENSE-APACHE](LICENSE-APACHE)), so any app or website can use the tokens.
+The licences grant no rights to the name "adkos". IBM Plex Mono, named here,
+is under the SIL Open Font License 1.1 and is not included.
